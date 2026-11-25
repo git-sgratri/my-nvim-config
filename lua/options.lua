@@ -14,6 +14,7 @@ vim.opt.smartindent = true    -- Smart auto-indentation
 vim.opt.autoindent = true     -- Copy indentation from the previous line
 vim.opt.shiftround = true     -- Round indentation to multiples of shiftwidth
 vim.opt.wrap = false
+vim.opt.cindent = true
 
 vim.opt.undofile = true
 vim.opt.scrolloff = 4
