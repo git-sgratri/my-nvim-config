@@ -13,6 +13,7 @@ map("n", "<leader>f","<cmd>NvimTreeToggle<CR>", { desc = "Toggle file explorer" 
 -- Exit to normal mode 
 map("i", "jj", "<Esc>", { desc = "Exit insert mode" })
 map("v", "jk", "<Esc>", { desc = "Exit visual mode" })
+map("t", "jj", [[<C-\><C-n>]], {desc = "Exit terminal mode"})
 
 -- Move line up or down
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
@@ -55,16 +56,23 @@ map("n", "<leader>w", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
 
 -- Compile and run any language code
 vim.keymap.set("n", "<leader>r", function()
-    local file_name = vim.fn.expand("%:t")
     local file_type = vim.bo.filetype
+    local file_path = vim.fn.expand("%:p")
 
     if file_type == "cpp" then
-        vim.cmd("botright split | terminal g++ " .. file_name .. "; ./a.out")
+        vim.cmd("botright split | terminal g++ " .. file_path .. "; ./a.out")
 
     -- Add any language you want to compile file of 
     -- elseif file_type == [file_filetype] then
-    --     vim.cmd("botright split | terminal [compiler] " .. file_name ..["executable file if exists"])
+    --     vim.cmd("botright split | terminal [compiler] " .. file_path ..["executable file if exists"])
 
+    vim.cmd("startinsert")
     end
-
 end, { desc = "Compile and Run any language" })
+
+-- Toggle terminal in nvim
+map("n", "<leader>t", "<cmd>terminal<CR>a", { desc = "Toggle Terminal" })
+
+-- Buffers keymaps 
+map("n", "<leader>b","<cmd>bn<CR>", { desc = "goes to next buffer" })
+map("n", "<leader>q", "<cmd>bd!<CR>", { desc = "closes the current buffer" })

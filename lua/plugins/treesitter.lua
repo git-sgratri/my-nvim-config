@@ -30,7 +30,7 @@ return {
 
     indent = {
       enable = true,
-      -- disable = {"cpp",}
+      disable = {"cpp",}
     },
   })
 end,
