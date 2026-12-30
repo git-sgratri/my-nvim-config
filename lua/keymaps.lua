@@ -57,15 +57,15 @@ map("n", "<leader>w", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
 -- Compile and run any language code
 vim.keymap.set("n", "<leader>r", function()
     local file_type = vim.bo.filetype
-    local file_path = vim.fn.expand("%:p")
+    local file_name = vim.fn.expand("%:t")
+    local file_path = vim.fn.expand("%:h")
 
     if file_type == "cpp" then
-        vim.cmd("botright split | terminal g++ " .. file_path .. "; ./a.out")
+        vim.cmd("botright split | terminal cd " .. file_path .. " && g++ " .. file_name .. "; ./a.out")
 
     -- Add any language you want to compile file of 
     -- elseif file_type == [file_filetype] then
     --     vim.cmd("botright split | terminal [compiler] " .. file_path ..["executable file if exists"])
-
     vim.cmd("startinsert")
     end
 end, { desc = "Compile and Run any language" })
