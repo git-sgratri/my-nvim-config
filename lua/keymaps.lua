@@ -74,5 +74,6 @@ end, { desc = "Compile and Run any language" })
 map("n", "<leader>t", "<cmd>terminal<CR>a", { desc = "Toggle Terminal" })
 
 -- Buffers keymaps 
-map("n", "<leader>b","<cmd>bn<CR>", { desc = "goes to next buffer" })
+map("n", "L","<cmd>bn<CR>", { desc = "goes to next buffer" })
+map("n", "H", "<cmd>bp<CR>", { desc = "goes to prev buffer" })
 map("n", "<leader>q", "<cmd>bd!<CR>", { desc = "closes the current buffer" })
