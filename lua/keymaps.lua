@@ -24,6 +24,7 @@ map("n", "<C-c>", ":nohl<CR>", { desc = "clear search hl", silent = true })
 
 -- Remove character without yanking to clipboard
 map("n", "x", '"_x', opts)
+map("v", "x", '"_x"',opts)
 
 -- Comment toggle lines
 map("v", "<leader>c", "gc", { remap = true, desc = "Toggle comment the selected lines" })
@@ -46,6 +47,20 @@ map("n", "<leader>sw", builtin.grep_string, { desc = "Find Word" })
 map("n", "<leader>sk", builtin.keymaps, { desc = "Find Keymaps" })
 map("n", "<leader>sc", builtin.commands, { desc = "Find Commands" })
 
+-- Splitting and resizing 
+map("n", "<leader>sv", ":vsplit<CR>", { desc = "Split window vertically" })
+map("n", "<leader>sh", ":split<CR>", { desc = "Split window horizontally" })
+map("n", "<C-Up>", ":resize +2<CR>", { desc = "Increase window height" })
+map("n", "<C-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<C-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<C-Right>", ":vertical resize +2<CR>", { desc = "Increase window width" })
+
+-- Window Navigation
+map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
+map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
+map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
+map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
+
 -- Paste over selection without yanking the selected text and losing the buffer
 map("x", "<leader>p", [["_dP]], { desc = "Paste without losing register" })
 
@@ -55,7 +70,7 @@ map("n", "<leader>w", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
 })
 
 -- Compile and run any language code
-vim.keymap.set("n", "<leader>r", function()
+map("n", "<leader>r", function()
     local file_type = vim.bo.filetype
     local file_name = vim.fn.expand("%:t")
     local file_path = vim.fn.expand("%:h")
@@ -77,3 +92,4 @@ map("n", "<leader>t", "<cmd>terminal<CR>a", { desc = "Toggle Terminal" })
 map("n", "L","<cmd>bn<CR>", { desc = "goes to next buffer" })
 map("n", "H", "<cmd>bp<CR>", { desc = "goes to prev buffer" })
 map("n", "<leader>q", "<cmd>bd!<CR>", { desc = "closes the current buffer" })
+map("n", "<leader>w", "<cmd>w<CR>", { desc = "write the current buffer" })
